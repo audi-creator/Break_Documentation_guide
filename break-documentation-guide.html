@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Documentation Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background: white;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #5a6c7d;
+        }
+
+        .break-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .break-card {
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .rest-break {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .meal-break {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .break-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .break-card h2 {
+            font-size: 28px;
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .when-to-take {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .when-to-take h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .scenario {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .scenario.meal {
+            border-left-color: #f5576c;
+        }
+
+        .scenario h4 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .scenario p {
+            margin: 0;
+            color: #5a6c7d;
+            font-size: 14px;
+        }
+
+        .logging-section {
+            background: #e8f4f8;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .logging-section h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .logging-steps {
+            display: grid;
+            gap: 15px;
+        }
+
+        .step {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .important-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .important-note h4 {
+            color: #856404;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .important-note p {
+            color: #856404;
+            margin: 0;
+        }
+
+        .guru-link {
+            text-align: center;
+            padding: 25px;
+            background: #5B7C99;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .guru-link p {
+            color: white;
+            margin: 0 0 15px 0;
+            font-size: 16px;
+        }
+
+        .guru-link a {
+            display: inline-block;
+            background: white;
+            color: #5B7C99;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .guru-link a:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .break-container,
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Break Documentation Guide</h1>
+        <p>Understanding rest breaks vs meal breaks and how to log them in Rippling</p>
+    </div>
+
+    <div class="important-note" style="background: #d1ecf1; border-left-color: #0c5460;">
+        <h4 style="color: #0c5460;">📍 State-Specific Requirements</h4>
+        <p style="color: #0c5460;">Steno operates across multiple states with different meal and rest break requirements. You are responsible for understanding and following your state's specific requirements. <a href="https://docs.google.com/spreadsheets/d/1W9ehj4e8weV19Kgv6Yp4d-Rpu_QxszT3MublbOJk66s/edit?usp=sharing" target="_blank" style="color: #0c5460; text-decoration: underline; font-weight: 600;">View All States Meal/Rest Requirements →</a></p>
+        <p style="color: #0c5460; margin-top: 10px; font-size: 14px;">If you have questions about how these rules apply to your workday, contact your manager or People Operations.</p>
+    </div>
+
+    <div class="break-container">
+        <div class="break-card rest-break">
+            <div class="break-icon">⏱️</div>
+            <h2>Rest Breaks</h2>
+            
+            <div class="detail-item">
+                <div class="detail-label">Duration</div>
+                <div class="detail-value">10-29 minutes</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Pay Status</div>
+                <div class="detail-value">Paid</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Frequency</div>
+                <div class="detail-value">Recommended for every 4-hour work period</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Maximum</div>
+                <div class="detail-value">Cannot exceed 29 minutes total per day</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Important</div>
+                <div class="detail-value">Not a substitute for proper meal breaks</div>
+            </div>
+        </div>
+
+        <div class="break-card meal-break">
+            <div class="break-icon">🍽️</div>
+            <h2>Meal Breaks</h2>
+            
+            <div class="detail-item">
+                <div class="detail-label">Duration</div>
+                <div class="detail-value">30-60 minutes</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Pay Status</div>
+                <div class="detail-value">Unpaid</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Requirement</div>
+                <div class="detail-value">Expected to take when made available</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Work Activity</div>
+                <div class="detail-value">No work activities while on meal break</div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-label">Exception</div>
+                <div class="detail-value">Only skip if serving clients during live proceedings</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="important-note">
+        <h4>⚠️ Balancing State Law & Client Service</h4>
+        <p>State-required breaks must be followed, but you cannot interrupt active depositions. Take breaks when counsel offers them. When proceedings prevent state-required breaks, accurately respond to the automated Rippling prompts regarding break availability.</p>
+    </div>
+
+    <div class="when-to-take">
+        <h3>When to Take Breaks</h3>
+        <div class="scenario-grid">
+            <div class="scenario">
+                <h4>Between/After Assignments</h4>
+                <p><strong>Rest breaks:</strong> Can be taken between post-job wrap-up and your next check-in time (30 minutes before next scheduled start time).</p>
+            </div>
+
+            <div class="scenario meal">
+                <h4>30-60 Min Gap Between Jobs</h4>
+                <p><strong>Meal break required:</strong> If you haven't taken a meal break already, you must log an unpaid meal break during this time.</p>
+            </div>
+
+            <div class="scenario">
+                <h4>During Proceedings (10-29 min)</h4>
+                <p><strong>Rest break:</strong> When counsel offers a break of 10-29 minutes, use this time to log a rest break. Rejoin 5 minutes before participants return.</p>
+            </div>
+
+            <div class="scenario meal">
+                <h4>During Proceedings (30+ min)</h4>
+                <p><strong>Meal break:</strong> When an extended break of 30+ minutes is offered, log a required meal break. Rejoin 5 minutes before participants return.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="logging-section">
+        <h3>How to Log Breaks in Rippling</h3>
+        <div class="logging-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Click the "Break" button in Rippling and select either "Paid Rest Break" or "Unpaid Meal Break"</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>When your break is complete, select "End break" to return to your previous job code, or "End break and switch job" to change job codes</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>If you forget to log a break, respond to Rippling's automated questionnaire about break availability</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="important-note">
+        <h4>📝 When Proceedings Prevent Required Breaks</h4>
+        <p>When state-required breaks are prevented by proceedings, accurately respond to the automated Rippling prompts regarding break availability.</p>
+    </div>
+
+    <div class="guru-link">
+        <p><strong>For complete state-specific requirements and detailed break policies:</strong></p>
+        <a href="https://app.getguru.com/card/cb5zK4ki/Rest-and-Meal-Breaks-Policy-for-Vid-Squad" target="_blank">Rest and Meal Breaks Policy for Vid Squad →</a>
+    </div>
+</body>
+</html>
